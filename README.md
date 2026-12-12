@@ -6,9 +6,9 @@ Minimal implementation for reproducing the main experiments in the GRNLink paper
 
 GRNLink is a graph neural network method for inferring gene regulatory networks (GRNs) from single-cell RNA-seq data. It combines:
 - **GAT-based encoder** with 2-layer attention
-- **JKO (Just Keep One) aggregation**: concatenates multi-hop representations
+- **Jumping Knowledge aggregation**: concatenates first- and second-order representations
 - **Dual-role prediction head**: separate MLPs for regulator and target embeddings
-- **TF-aware augmentation**: biology-inspired edge removal simulating TF knockdown
+- **TF-aware augmentation**: biology-informed edge removal with direction-dependent probabilities
 - **Contrastive learning**: dual-view training with TF-aware and uniform augmentation
 
 ## Installation
@@ -95,8 +95,8 @@ python GRNLink.py \
 ### Example: Reproduce a Single Configuration
 
 ```bash
-# mESC, Specific network, 1000 TFs, sample2, seed 42
-python GRNLink.py --data_name mESC --net_type Specific --net_scale 1000 --sample sample2 --seed 42
+# mESC, Specific network, 1000 TFs, sample3, seed 42
+python GRNLink.py --data_name mESC --net_type Specific --net_scale 1000 --sample sample3 --seed 42
 ```
 
 Expected output:
